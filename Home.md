@@ -17,4 +17,14 @@
   
 # Java Core
 * Сообщения в `Exception` - всегда на английском языке, чтобы текст был читабельным при любой локале на сервере
-* Константы - всегда `static final`. Именуем их _капсом_
+## Константы
+Константы - всегда `static final`. Именуем их _капсом_:
+```
+private static final int MAX_SIZE_FILE;
+private static final long FILE_CAPACITY;
+```
+Поля принадлежащие экземпляру не являются константами:
+```
+private final int maxSizeFile;
+private final long fileCapacity;
+```
