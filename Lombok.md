@@ -36,12 +36,19 @@
 # Использование
 Предлагаю писать аннотации в порядке увеличения их длины в строке(исключение - @Entity - всегда выше всех)
 пример
-> @Entity(name = "admin_promo_code_view")
-> @Getter
-> @Setter
-> @ToString
-> @EqualsAndHashCode
-> public class PromoCodeView {
+
+` @Entity(name = "admin_promo_code_view")`
+
+` @Getter`
+
+` @Setter`
+
+` @ToString`
+
+` @EqualsAndHashCode`
+
+` public class PromoCodeView {`
+
 
 # Резюме 
 Не стоит воспринимать всё однозначно как добро. Есть мнение, что повышается ментальная нагрузка — аннотации добавляют скрытый смысл.
