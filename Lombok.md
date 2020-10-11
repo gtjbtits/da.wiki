@@ -2,5 +2,5 @@
 
 
 # Основные аннотации
-* `@Data` — просто удобная аннотация, включает следующее: @ToString @EqualsAndHashCode @Getter @Setter @RequiredArgsConstructor
-  *
+* `@Data` — аккумулирует в себе следующее: @ToString @EqualsAndHashCode @Getter @Setter @RequiredArgsConstructor
+  * Использование: когда нам нужны все её элементы и мы уверены что @ToString не вызовет StackOverflowException или ненужных инициализаций Lazy элементов.
