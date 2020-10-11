@@ -2,5 +2,4 @@
 
 
 # Основные аннотации
-* Блоки кода всегда должны быть обрамлены в *фигурные скобки* `{ ... }`
-@Data — просто удобная аннотация, включает следующее: @ToString @EqualsAndHashCode @Getter @Setter @RequiredArgsConstructor
+* `@Data` — просто удобная аннотация, включает следующее: @ToString @EqualsAndHashCode @Getter @Setter @RequiredArgsConstructor
