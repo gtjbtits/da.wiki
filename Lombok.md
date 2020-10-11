@@ -3,3 +3,4 @@
 
 # Основные аннотации
 * `@Data` — просто удобная аннотация, включает следующее: @ToString @EqualsAndHashCode @Getter @Setter @RequiredArgsConstructor
+  *
