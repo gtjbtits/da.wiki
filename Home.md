@@ -29,3 +29,16 @@ private static final long FILE_CAPACITY;
 private final int maxSizeFile;
 private final long fileCapacity;
 ```
+
+# Оформление ченджсетов Flyway
+
+Формат названий файлов
+
+V1.0.0_20200609043516__FIO_Init
+V1.0.0_20200709043516__FIO_OldPR
+V1.0.0_20201009110010__FIO_Feedback
+V1.0.0_20201009110153__FIO_News
+V1.1.0_20201107110153__FIO_Fix
+V1.1.0_20201109110153__FIO_Fix
+
+Версии завязаны на 2-х недельные спринты.
