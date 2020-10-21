@@ -12,3 +12,8 @@
 * Рекомендуемый объем PR: <1000 строк кода && <20 файлов 
 * Указываем номер задачи и ее полное название
 * Не готовые к слиянию PR помечаем меткой **[WIP]** вначале имени <details><summary>Пример</summary>![Пример правильного оформления PR](https://github.com/gtjbtits/da/raw/master/static/pr_example.jpg)</details>
+
+# Именование веточек
+* _Google-таблица (Legacy)_ `T-0001` или `T-0001-main-page`
+* _GitHub Issue_ `issues/110` или  `issues/110-fixing-maven-dependencies`
+* _Jira_ TBD
