@@ -1,3 +1,16 @@
+# Настройка CodeStyle в Idea
+1. Устновить плагин [CheckStyle](https://plugins.jetbrains.com/plugin/1065-checkstyle-idea)
+2. Импортировать из корня проекта файл `checkStyleConfiguration.xml` с конфигурацией CheckStyle для IDE:<details><summary>Скриншот</summary>![CheckStyle #1](https://github.com/gtjbtits/da/raw/master/static/idea_checkstyle_1.jpg)</details>
+3. Добавить эту же конфигурацию для Checkstyle из Tools:<details><summary>Скриншот</summary>![CheckStyle #2](https://github.com/gtjbtits/da/raw/master/static/idea_checkstyle_2.jpg)</details>
+
+## Как проверить конкретный файл?
+![CheckStyle #3](https://github.com/gtjbtits/da/raw/master/static/idea_checkstyle_3.jpg)
+
+## Как конфигурировать CheckStyle?
+* https://checkstyle.sourceforge.io/ - домашняя страница
+* https://checkstyle.org/config.html - описание структуры конфигурации и основных модулей
+* https://checkstyle.org/checks.html - перечень всех проверок, которые можно подключить
+
 # Как настроить Optimize Imports так, чтобы не было '*'?
 Просто выставляем настройки в значения **9999**
 
