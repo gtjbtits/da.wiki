@@ -18,3 +18,4 @@
 
 
 # Проверяем значения отступов
+![CheckStyle #4](https://github.com/gtjbtits/da/raw/master/static/idea_checkstyle_4.png)
