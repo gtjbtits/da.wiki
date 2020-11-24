@@ -17,6 +17,26 @@
 * Не использоваться this когда это не требуется
 * Не ловить `Exception`, а ловить конкретных наследников
 
+## Именование тестов
+- **ClassName***Test* - имя тестового класса, содержащего **unit-тесты**
+  - `ClassName` - имя тестируемого класса из src
+- **ClassName***IntegrationTest* - имя тестового класса, додержащего **интеграционные тесты**
+- **MethodName_ExpectedBehavior_StateUnder***Test* - имя тестового метода
+  - `MethodName` - имя тестируемого метода в классе
+  - `ExpectedBehavior` - ожидаемое поведение теста: *False*, *ThrowsException**, *DoesNotThrowsException*, ...
+  - `StateUnder` - входное условие теста: *IfUserIdIsNull*, *IfAddressIsEmpty*, ...
+  - Примеры:
+    - isAdult_False_AgeLessThan18
+    - withdrawMoney_ThrowsException_IfAccountIsInvalid
+    - admitStudent_FailToAdmit_IfMandatoryFieldsAreMissing
+
+
+### Формула имени тестового метода
+Формула: `MethodName_ExpectedBehavior_StateUnderTest`, где
+- `MethodName
+* prepareReport_Must_generate_correct_report - позитивный кейс
+* prepareReport_Must_throw_exception_when_userId_is_null
+
 ## Константы
 Константы которые могут изменяться в  Runtime посредством рестов храним в БД.
 
