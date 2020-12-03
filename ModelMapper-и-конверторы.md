@@ -6,6 +6,14 @@
 
 Каждый новый маппер:
 1. Наследуется от `ru.vtb.marketplace.common.converter.pckg.AbstractMapper`
-2. Настраивается в ...
+2. Маппинг полей настраивает в
+ ```Java
+@PostConstruct
+  public void setupMapper() {
+    mapper.createTypeMap(Subscription.class, SubscriptionInfoDto.class)
+        .addMapping(Subscription::getId, SubscriptionInfoDto::setId)
+        .addMapping(Subscription::getSubscriptionStatus, SubscriptionInfoDto::setStatus)
+```
+ 
 
 Дальше продолжит Павел Сергеевич :)
