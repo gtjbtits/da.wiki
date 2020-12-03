@@ -16,7 +16,7 @@
 ```
 
 Для сложных полей реализуются методы
-``Java
+```Java
 @Override
   public void mapSpecificFields(SubscriptionInfoDto source, Subscription destination) {
   }
