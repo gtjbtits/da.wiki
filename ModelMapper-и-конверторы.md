@@ -75,14 +75,15 @@ public class RegisterResponseConverter {
         .addMapping(Subscription::getId, SubscriptionInfoDto::setId)
         .addMapping(Subscription::getSubscriptionStatus, SubscriptionInfoDto::setStatus)
 ```
-
-```Java
-  @Override
+Маппинг специфических полей в 
+``` @Override
   public void mapSpecificFields(SubscriptionInfoDto source, Subscription destination) {
+//        destination.setId(subscriptionRepository.getByName(source.getName()).getId());
   }
 
   @Override
   public void mapSpecificFields(Subscription source, SubscriptionInfoDto destination) {
+
   }
 ```
  
