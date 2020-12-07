@@ -16,4 +16,4 @@
 # Именование веточек
 * _Google-таблица (Legacy)_ `T-0001` или `T-0001-main-page`
 * _GitHub Issue_ `issues/110` или  `issues/110-fixing-maven-dependencies`
-* _Jira_ TBD
+* _Jira_ Имя ветки = код задачи: `PLVAS-175`
