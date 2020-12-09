@@ -80,7 +80,7 @@ public class RegisterResponseConverter {
         ...  
   }
 ```
-Маппинг специфических полей в 
+Маппинг специфических полей в методах
 ```Java
   @Override
   public void mapSpecificFieldsToFirst(TariffDto source, Tariff destination) {
