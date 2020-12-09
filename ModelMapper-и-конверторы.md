@@ -2,44 +2,46 @@
 1. Для маппинга Entiry<->Dto используем **мапперы** (modelMapper). 
 ```Java
 @Component
-public class SubscriptionSubscriptionInfoDtoMapper extends AbstractMapper<Subscription, SubscriptionInfoDto> {
+public class TariffTariffDtoMapper extends AbstractMapper<Tariff, TariffDto> {
 
+  private final TariffPriceDtoMapper tariffPriceDtoMapper;
+  private final SubscriptionUserSubscriptionCompactDtoMapper subscriptionUserSubscriptionCompactDtoMapper;
 
-  private final ModelMapper mapper;
-
-  public SubscriptionSubscriptionInfoDtoMapper(ModelMapper mapper) {
-    super(Subscription.class, SubscriptionInfoDto.class, mapper);
-    this.mapper = mapper;
+  public TariffTariffDtoMapper(ModelMapper mapper,
+                               TariffPriceDtoMapper tariffPriceDtoMapper,
+                               SubscriptionUserSubscriptionCompactDtoMapper subscriptionUserSubscriptionCompactDtoMapper) {
+    super(Tariff.class, TariffDto.class, mapper);
+    this.tariffPriceDtoMapper = tariffPriceDtoMapper;
+    this.subscriptionUserSubscriptionCompactDtoMapper = subscriptionUserSubscriptionCompactDtoMapper;
   }
 
   @PostConstruct
   public void setupMapper() {
-    mapper.createTypeMap(Subscription.class, SubscriptionInfoDto.class)
-        .addMapping(Subscription::getId, SubscriptionInfoDto::setId)
-        .addMapping(Subscription::getSubscriptionStatus, SubscriptionInfoDto::setStatus)
-        .addMapping(src -> src.getService().getId(), SubscriptionInfoDto::setServiceId)
-        .addMapping(src -> src.getService().getServiceType(), SubscriptionInfoDto::setServiceType)
-        .addMapping(src -> src.getService().getServiceStatus(), SubscriptionInfoDto::setServiceStatus)
-        .addMapping(src -> src.getService().getShowcaseName(), SubscriptionInfoDto::setServiceName)
-        .addMapping(src -> src.getTariff().getId(), SubscriptionInfoDto::setTariffId)
-        .addMapping(Subscription::getEndDate, SubscriptionInfoDto::setEndDate)
-        .addMapping(Subscription::getPrice, SubscriptionInfoDto::setPrice)
-        .setPostConverter(toDtoConverter());
+    getMapper().createTypeMap(Tariff.class, TariffDto.class)
+        .addMapping(Tariff::getId, TariffDto::setId)
+        .addMapping(Tariff::getSlug, TariffDto::setName)
+        .addMapping(Tariff::getAdditionalName, TariffDto::setAdditionalName)
+        .addMapping(Tariff::isTrial, TariffDto::setActivationUnavailable)
+        .setPostConverter(toSecondConverter());
 
-    mapper.createTypeMap(SubscriptionInfoDto.class, Subscription.class).setPostConverter(toEntityConverter());
-  }
-
-
-  @Override
-  public void mapSpecificFields(SubscriptionInfoDto source, Subscription destination) {
-//        destination.setId(subscriptionRepository.getByName(source.getName()).getId());
+    getMapper().createTypeMap(TariffDto.class, Tariff.class).setPostConverter(toFirstConverter());
   }
 
   @Override
-  public void mapSpecificFields(Subscription source, SubscriptionInfoDto destination) {
-
+  public void mapSpecificFieldsToFirst(TariffDto source, Tariff destination) {
   }
 
+  @Override
+  public void mapSpecificFieldsToSecond(Tariff source, TariffDto destination) {
+    Optional<Subscription> subOptional = source.getSubscriptionList()
+        .stream()
+        .findFirst();
+    if (subOptional.isPresent()) {
+      Subscription sub = subOptional.get();
+      destination.setPrice(tariffPriceDtoMapper.toSecond(sub.getTariff()));
+      destination.setUserSubscription(subscriptionUserSubscriptionCompactDtoMapper.toSecond(sub));
+    }
+  }
 }
 ```
 2. Для конвертации нескольких Entity/Dto в одну Dto/Entity используем **конверторы**.
@@ -71,19 +73,29 @@ public class RegisterResponseConverter {
  ```Java
 @PostConstruct
   public void setupMapper() {
-    mapper.createTypeMap(Subscription.class, SubscriptionInfoDto.class)
-        .addMapping(Subscription::getId, SubscriptionInfoDto::setId)
-        .addMapping(Subscription::getSubscriptionStatus, SubscriptionInfoDto::setStatus)
+    getMapper().createTypeMap(Tariff.class, TariffDto.class)
+        .addMapping(Tariff::getId, TariffDto::setId)
+        .addMapping(Tariff::getSlug, TariffDto::setName)
+        .addMapping(Tariff::getAdditionalName, TariffDto::setAdditionalName)
+        ...  
+  }
 ```
 Маппинг специфических полей в 
 ``` @Override
-  public void mapSpecificFields(SubscriptionInfoDto source, Subscription destination) {
-//        destination.setId(subscriptionRepository.getByName(source.getName()).getId());
+  @Override
+  public void mapSpecificFieldsToFirst(TariffDto source, Tariff destination) {
   }
 
   @Override
-  public void mapSpecificFields(Subscription source, SubscriptionInfoDto destination) {
-
+  public void mapSpecificFieldsToSecond(Tariff source, TariffDto destination) {
+    Optional<Subscription> subOptional = source.getSubscriptionList()
+        .stream()
+        .findFirst();
+    if (subOptional.isPresent()) {
+      Subscription sub = subOptional.get();
+      destination.setPrice(tariffPriceDtoMapper.toSecond(sub.getTariff()));
+      destination.setUserSubscription(subscriptionUserSubscriptionCompactDtoMapper.toSecond(sub));
+    }
   }
 ```
  
