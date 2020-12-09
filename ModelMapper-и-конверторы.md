@@ -44,7 +44,8 @@ public class TariffTariffDtoMapper extends AbstractMapper<Tariff, TariffDto> {
   }
 }
 ```
-Нейминг мапперов FirstTypeSecondTypeMapper
+Нейминг мапперов FirstTypeSecondTypeMapper.
+
 2. Для конвертации нескольких Entity/Dto в одну Dto/Entity используем **конверторы**.
 ```Java
 @Component
