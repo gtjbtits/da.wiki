@@ -55,6 +55,9 @@ private final int maxSizeFile;
 private final long fileCapacity;
 ```
 
+## Java-doc
+Константы которые могут изменяться в  Runtime посредством рестов храним в БД.
+
 # Оформление ченджсетов Flyway
 
 Формат названий файлов
