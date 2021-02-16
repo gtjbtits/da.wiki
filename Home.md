@@ -64,9 +64,9 @@ private final long fileCapacity;
    * @return {@link Rate}
    */
   @NonNull
-  public Rate findRate(final long id)
+  public Rate findRate(final long id) {...}
 ```
-
+Java-doc пишем на русском, перед всеми публичными методами. В случае возвращаемого значения - стандартного типа Java( Boolean, Long... а так же  List<String> например), лучше написать смысловое значение возвращаемого значения( например если возвращаем булеву-переменную то `@return разрешение редактирования` будет лучше чем `@return {@link Boolean}`)
 
 # Оформление ченджсетов Flyway
 
