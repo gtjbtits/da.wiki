@@ -56,7 +56,17 @@ private final long fileCapacity;
 ```
 
 ## Java-doc
-Константы которые могут изменяться в  Runtime посредством рестов храним в БД.
+```
+ /**
+   * Поиск тарифа.
+   *
+   * @param id идентификатор тарифа
+   * @return {@link Rate}
+   */
+  @NonNull
+  public Rate findRate(final long id)
+```
+
 
 # Оформление ченджсетов Flyway
 
