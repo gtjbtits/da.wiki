@@ -19,3 +19,4 @@ We are try to using [GitHub flow](https://guides.github.com/introduction/flow/) 
 # Before PR checklist
 * Check you code by [SonarLint](https://plugins.jetbrains.com/plugin/7973-sonarlint) plugin. We are using default settings
 * [Optimize imports](https://github.com/gtjbtits/da/wiki/Idea-Settings#%D0%9A%D0%B0%D0%BA-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D1%8C-optimize-imports-%D1%82%D0%B0%D0%BA-%D1%87%D1%82%D0%BE%D0%B1%D1%8B-%D0%BD%D0%B5-%D0%B1%D1%8B%D0%BB%D0%BE-) <details><summary>How to do it automatically on commit?</summary>![Idea Optimize imports](https://github.com/gtjbtits/da/raw/master/static/idea_optimize_imports.png)</details>
+* Run tests
